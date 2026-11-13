@@ -1,6 +1,6 @@
 {
   "name": "card-printing-worker",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Printing Worker for Leosac Credential Provisioning solution",
   "main": "src/run.js",
   "scripts": {
@@ -58,5 +58,5 @@
   "files": [
     "/src"
   ],
-  "packageManager": "yarn@4.9.4"
+  "packageManager": "yarn@4.18.1"
 }
