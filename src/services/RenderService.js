@@ -66,6 +66,7 @@ class RenderService {
         const scale = (dpi !== undefined) ? (dpi / originDpi) : 1;
         const app = await this.pixiPool.acquire();
         app.start();
+        app.stage.removeChildren();
         const cr = new CardRenderer({
             renderer: app.renderer,
             stage: app.stage,
