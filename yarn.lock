@@ -826,20 +826,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@leosac/cardrendering@npm:^1.10.6":
-  version: 1.10.6
-  resolution: "@leosac/cardrendering@npm:1.10.6"
+"@leosac/cardrendering@npm:^1.13.0":
+  version: 1.13.0
+  resolution: "@leosac/cardrendering@npm:1.13.0"
   dependencies:
     bwip-js: "npm:^4.11.1"
     canvas: "npm:^3.2.3"
-    esm: "npm:^3.2.25"
   peerDependencies:
     "@pixi/node": ^8.0.0
     pixi.js: ^8.19.0
   peerDependenciesMeta:
     "@pixi/node":
       optional: true
-  checksum: 10c0/012fbb7b0b7a1477f7b05038ade844ce1e5fa1e2a61c3cdba5d9e5e28e2c7b385e3d776c402c3150a3660169951c02e28ec95ede96ad807620935cafa806a516
+  checksum: 10c0/6dfc665d3389ffe4a16d6b929effd3e393ec1e391ab20ec4f701fba530cefbb2681453180ac9e2cadcf0dcbd7cd9f08cfb954be00ac85956af8a067ba94b41f2
   languageName: node
   linkType: hard
 
@@ -1790,7 +1789,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "card-printing-worker@workspace:."
   dependencies:
-    "@leosac/cardrendering": "npm:^1.10.6"
+    "@leosac/cardrendering": "npm:^1.13.0"
     "@pixi/node": "npm:8.0.0"
     body-parser: "npm:^1.20.6"
     canvas: "npm:^3.2.3"
@@ -2366,13 +2365,6 @@ __metadata:
   version: 2.0.0
   resolution: "escape-string-regexp@npm:2.0.0"
   checksum: 10c0/2530479fe8db57eace5e8646c9c2a9c80fa279614986d16dcc6bcaceb63ae77f05a851ba6c43756d816c61d7f4534baf56e3c705e3e0d884818a46808811c507
-  languageName: node
-  linkType: hard
-
-"esm@npm:^3.2.25":
-  version: 3.2.25
-  resolution: "esm@npm:3.2.25"
-  checksum: 10c0/8e60e8075506a7ce28681c30c8f54623fe18a251c364cd481d86719fc77f58aa055b293d80632d9686d5408aaf865ffa434897dc9fd9153c8b3f469fad23f094
   languageName: node
   linkType: hard
 

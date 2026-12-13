@@ -21,4 +21,27 @@ describe('Render Endpoint', () => {
                 });
         });
     });
+
+    // Picture values must never be fetched or opened: only base64 image data URLs are accepted.
+    const pictureTemplate = (value) => ({
+        layout: { size: 'cr80' },
+        template: { fields: [{ type: 'picture', name: 'p', value: value, width: 80, height: 80, x: 0, y: 0 }] },
+        format: 'png'
+    });
+    it.each([
+        'a.png',
+        '/etc/hostname',
+        'http://127.0.0.1:9/red.png',
+        'file:///etc/passwd'
+    ])('POST /render/image should ignore non data URL picture value %s', async (value) => {
+        await supertest(app).post('/render/image')
+            .send(pictureTemplate(value))
+            .expect(200)
+            .expect('Content-Type', /image\/png/);
+        // Give any (unwanted) asynchronous file/network loading the chance to crash the process.
+        await new Promise(resolve => setTimeout(resolve, 500));
+        await supertest(app).post('/render/image')
+            .send(pictureTemplate('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg=='))
+            .expect(200);
+    });
 });

@@ -1,4 +1,4 @@
-const uuid = require("uuid");
+const { randomUUID } = require("crypto");
 
 /**
  * Basic implementation of a queue per template service.
@@ -21,7 +21,7 @@ class QueueService {
 
     add(templateId, credential, context) {
         var item = {
-            id: uuid.v4(),
+            id: randomUUID(),
             templateId: templateId,
             credential: credential,
             context: context,

@@ -1,6 +1,6 @@
 {
   "name": "card-printing-worker",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "description": "Printing Worker for Leosac Credential Provisioning solution",
   "main": "src/run.js",
   "scripts": {
@@ -25,7 +25,7 @@
   },
   "homepage": "https://github.com/leosac/card-printing-worker#readme",
   "dependencies": {
-    "@leosac/cardrendering": "^1.10.6",
+    "@leosac/cardrendering": "^1.13.0",
     "@pixi/node": "8.0.0",
     "body-parser": "^1.20.6",
     "canvas": "^3.2.3",
@@ -43,7 +43,6 @@
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^4.6.3",
     "typedi": "^0.10.0",
-    "uuid": "^14.0.1",
     "winston": "^3.19.0"
   },
   "devDependencies": {
@@ -58,5 +57,5 @@
   "files": [
     "/src"
   ],
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }

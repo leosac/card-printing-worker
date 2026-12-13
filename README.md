@@ -16,7 +16,7 @@ It can be used as a standalone microservice and is maintained/distributed as a c
  * Install [Docker](https://docs.docker.com/engine/install/)
  * `docker pull leosac/leosac-card-printing-worker:latest`
  * `mkdir /var/local/cpw`
- * `docker create --name leosac-cpw --init -p 4000:4000 -v /var/local/cpw/repo:/data/repository leosac/leosac-card-printing-worker:latest`
+ * `docker create --name leosac-cpw --init --restart unless-stopped -p 4000:4000 -v /var/local/cpw/repo:/data/repository leosac/leosac-card-printing-worker:latest`
  * To log traces into a file instead of the console output, add the following parameters to the previous docker create command: `-v /var/local/cpw/logs:/data/logs -e LOGGING_TYPE=file -e LOGGING_LEVEL=http`
  * `docker start leosac-cpw`
 

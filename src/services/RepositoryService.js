@@ -1,6 +1,6 @@
 const path = require('path');
 const fs = require('fs');
-const uuid = require("uuid");
+const { randomUUID } = require("crypto");
 var sanitize = require("sanitize-filename");
 
 /**
@@ -55,7 +55,7 @@ class RepositoryService {
 
     store(template, templateId, revision = undefined) {
         if (templateId === undefined) {
-            templateId = uuid.v4();
+            templateId = randomUUID();
         } else {
             templateId = sanitize(templateId);
         }

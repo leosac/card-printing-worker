@@ -58,6 +58,12 @@ module.exports = function(app, container) {
             }
     }
 
+    // A card side must at least carry a list of fields (see @leosac/cardrendering json-schema `cardSide`).
+    // Anything else (unknown properties only, wrong types) is rejected instead of rendering a blank card.
+    function isValidSideTemplate(tpl) {
+        return tpl !== null && typeof tpl === 'object' && !Array.isArray(tpl) && Array.isArray(tpl.fields);
+    }
+
     function getCardSideTemplate(req, sides) {
         if (req.query.side) {
             return sides[req.query.side];
@@ -113,8 +119,8 @@ module.exports = function(app, container) {
             } else if (req.body.sides) {
                 tpl = getCardSideTemplate(req, req.body.sides);
             }
-            if (!tpl) {
-                throw new Error("No card side template to use.");
+            if (!isValidSideTemplate(tpl)) {
+                throw new Error("No valid card side template to use.");
             }
 
             if (!integrity.check(req.body.data, req.body.signature)) {
@@ -172,8 +178,8 @@ module.exports = function(app, container) {
                 throw new Error("Cannot found the card template from repository.");
             }
             const tpl = getCardSideTemplate(req, cardtpl.sides);
-            if (!tpl) {
-                throw new Error("No card side template to use.");
+            if (!isValidSideTemplate(tpl)) {
+                throw new Error("No valid card side template to use.");
             }
 
             if (!integrity.check(req.body.data, req.body.signature)) {
@@ -219,8 +225,8 @@ module.exports = function(app, container) {
                 throw new Error("Cannot found the card template from repository.");
             }
             const tpl = getCardSideTemplate(req, cardtpl.sides);
-            if (!tpl) {
-                throw new Error("No card side template to use.");
+            if (!isValidSideTemplate(tpl)) {
+                throw new Error("No valid card side template to use.");
             }
             const item = queue.get(req.params.templateId, req.params.itemId);
             if (!item) {
