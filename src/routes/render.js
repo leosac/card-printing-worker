@@ -1,3 +1,5 @@
+const { sendInternalError } = require('./errors');
+
 const PDFDocument = require('pdfkit');
 
 module.exports = function(app, container) {
@@ -121,9 +123,7 @@ module.exports = function(app, container) {
 
             await generateOutput(req.body.layout, tpl, req.body.data, req.body.format, req.body.dpi, res);
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -182,9 +182,7 @@ module.exports = function(app, container) {
 
             await generateOutput(cardtpl.layout, tpl, req.body.data, req.body.format, req.body.dpi, res);
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -240,9 +238,7 @@ module.exports = function(app, container) {
             logger.info("Bitmap generated, schedule removing the item from the queue.");
             queue.scheduleRemove(req.params.templateId, req.params.itemId, 30000);
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 }

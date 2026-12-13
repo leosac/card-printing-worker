@@ -33,12 +33,8 @@ class RenderService {
     }
 
     dataURItoBlob(dataURI) {
-        var binary = atob(dataURI.split(',')[1]);
-        var array = [];
-        for(var i = 0; i < binary.length; i++) {
-            array.push(binary.charCodeAt(i));
-        }
-        return Buffer.from(new Uint8Array(array));
+        // Decode directly: building a JS array with one number per byte of the PNG is slow and memory hungry.
+        return Buffer.from(dataURI.substring(dataURI.indexOf(',') + 1), 'base64');
     }
 
     async generateImages(tpl, data, dpi = undefined) {
@@ -65,46 +61,55 @@ class RenderService {
         }
         const scale = (dpi !== undefined) ? (dpi / originDpi) : 1;
         const app = await this.pixiPool.acquire();
-        app.start();
-        app.stage.removeChildren();
-        const cr = new CardRenderer({
-            renderer: app.renderer,
-            stage: app.stage,
-            grid: {
-              ruler: false,
-              scale: scale
-            }
-        });
-        cr.data.card.border = 0;
-        
+        let cr = null;
+        let failed = false;
         try {
-        await cr.createCardStage(layout, sidetpl);
-        if (data !== undefined) {
-            await cr.setCardData(data);
-        }
-        cr.animateOnce();
-        const container = new PIXI.Container();
-        container.addChild(app.stage);
-        var canvas = app.renderer.extract.canvas(container);
-        const base64img = canvas.toDataURL('image/png');
+            app.start();
+            app.stage.removeChildren();
+            cr = new CardRenderer({
+                renderer: app.renderer,
+                stage: app.stage,
+                grid: {
+                  ruler: false,
+                  scale: scale
+                }
+            });
+            cr.data.card.border = 0;
 
-        app.stop();
-        container.destroy(false);
-        cr.destroy({ children: true, texture: true, baseTexture: true });
-        //PIXI.Cache.reset();
-        this.pixiPool.release(app);
-        /*if ('gl' in app.renderer) {
-            console.log('webgl loseContext');
-            app.renderer.gl?.getExtension('WEBGL_lose_context')?.loseContext();
-        }*/
-        //app.destroy(true, true); app = null;
-        //PIXI.utils.destroyTextureCache();
-        //PIXI.utils.clearTextureCache();
+            await cr.createCardStage(layout, sidetpl);
+            if (data !== undefined) {
+                await cr.setCardData(data);
+            }
+            cr.animateOnce();
+            const container = new PIXI.Container();
+            container.addChild(app.stage);
+            const canvas = app.renderer.extract.canvas(container);
+            const base64img = canvas.toDataURL('image/png');
+            container.destroy(false);
 
-        return this.dataURItoBlob(base64img);
+            return this.dataURItoBlob(base64img);
         } catch (error) {
+            failed = true;
             this.logger.error("Error generating image: " + error.message);
             throw error;
+        } finally {
+            // Always give the PIXI application back to the pool, otherwise the pool is exhausted
+            // after PIXI_APP_POOL_SIZE errors and every following render waits forever.
+            try {
+                app.stop();
+                if (cr) {
+                    cr.destroy({ children: true, texture: true, baseTexture: true });
+                }
+            } catch (cleanupError) {
+                failed = true;
+                this.logger.error("Error cleaning up PIXI application: " + cleanupError.message);
+            }
+            if (failed) {
+                // Unknown state: do not reuse it.
+                this.pixiPool.destroy(app).catch(e => this.logger.error("Error destroying PIXI application: " + e.message));
+            } else {
+                this.pixiPool.release(app);
+            }
         }
     }
 }

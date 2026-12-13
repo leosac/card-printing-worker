@@ -12,6 +12,11 @@ ENV SECRET_KEY_FILE=
 ENV LOGGING_TYPE=console
 ENV LOGGING_LEVEL=http
 ENV LOGGING_DIRECTORY=/data/logs
+# Rendering allocates and frees large native buffers (canvas, GL readback, PNG encoding).
+# With glibc's dynamic mmap threshold they end up in the main heap, which fragments and
+# never shrinks: RSS grows to GBs while < 150 MB is in use. A fixed threshold keeps these
+# buffers in mmap, returned to the OS on free.
+ENV MALLOC_MMAP_THRESHOLD_=131072
 
 VOLUME $TEMPLATE_REPOSITORY
 VOLUME $LOGGING_DIRECTORY

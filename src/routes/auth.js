@@ -1,3 +1,5 @@
+const { sendInternalError } = require('./errors');
+
 module.exports = function(app, container) {
     const logger = container.get('logger');
     const auth = container.get('auth');
@@ -38,9 +40,7 @@ module.exports = function(app, container) {
                     });
                 }
             } catch(error) {
-                logger.error(error);
-                res.status(500);
-                res.json(error); 
+                sendInternalError(res, logger, error);
             }
         });
 }

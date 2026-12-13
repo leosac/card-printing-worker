@@ -1,3 +1,5 @@
+const { sendInternalError } = require('./errors');
+
 module.exports = function(app, container) {
     const logger = container.get('logger');
     const auth = container.get('auth');
@@ -28,9 +30,7 @@ module.exports = function(app, container) {
         try {
             res.json({id: repository.store(req.body)});
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -64,9 +64,7 @@ module.exports = function(app, container) {
         try {
             res.json({id: repository.store(req.body, req.params.templateId, req.query.revision)});
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -129,9 +127,7 @@ module.exports = function(app, container) {
                 res.json(true);
             }
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -181,9 +177,7 @@ module.exports = function(app, container) {
                 res.json(fields);
             }
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -234,9 +228,7 @@ module.exports = function(app, container) {
             
             res.json({id: queue.add(req.params.templateId, req.body)});
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -284,9 +276,7 @@ module.exports = function(app, container) {
             }
             res.json(item.credential);
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -332,9 +322,7 @@ module.exports = function(app, container) {
                 res.json(tpl.layout);
             }
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 
@@ -377,9 +365,7 @@ module.exports = function(app, container) {
             queue.remove(item.templateId, item.id);
             res.end();
         } catch(error) {
-            logger.error(error);
-            res.status(500);
-            res.json(error); 
+            sendInternalError(res, logger, error);
         }
     });
 }
