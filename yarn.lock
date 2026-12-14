@@ -1810,7 +1810,6 @@ __metadata:
     swagger-jsdoc: "npm:^6.3.0"
     swagger-ui-express: "npm:^4.6.3"
     typedi: "npm:^0.10.0"
-    uuid: "npm:^14.0.1"
     winston: "npm:^3.19.0"
   languageName: unknown
   linkType: soft
@@ -5466,15 +5465,6 @@ __metadata:
   version: 1.0.1
   resolution: "utils-merge@npm:1.0.1"
   checksum: 10c0/02ba649de1b7ca8854bfe20a82f1dfbdda3fb57a22ab4a8972a63a34553cf7aa51bc9081cf7e001b035b88186d23689d69e71b510e610a09a4c66f68aa95b672
-  languageName: node
-  linkType: hard
-
-"uuid@npm:^14.0.1":
-  version: 14.0.1
-  resolution: "uuid@npm:14.0.1"
-  bin:
-    uuid: dist-node/bin/uuid
-  checksum: 10c0/2d961289097cb68c37d93d1da0b5c3aafc1eb9948a455cca8d0ae53a099b2fe583b8933254a84097f700e6bac2e23033364904df0467c22551d5d9611febcaf6
   languageName: node
   linkType: hard
 

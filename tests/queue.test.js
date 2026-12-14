@@ -1,6 +1,3 @@
-// uuid >= 12 is ESM only and cannot be required under Jest without transform
-jest.mock('uuid', () => ({ v4: () => require('crypto').randomUUID() }));
-
 const QueueService = require('../src/services/QueueService');
 
 function createQueue() {
