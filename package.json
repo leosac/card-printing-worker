@@ -1,10 +1,10 @@
 {
   "name": "card-printing-worker",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Printing Worker for Leosac Credential Provisioning solution",
   "main": "src/run.js",
   "scripts": {
-    "test": "jest --testTimeout=10000 --forceExit",
+    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --testTimeout=10000",
     "dev": "nodemon src/run.js"
   },
   "repository": {
@@ -25,37 +25,61 @@
   },
   "homepage": "https://github.com/leosac/card-printing-worker#readme",
   "dependencies": {
-    "@leosac/cardrendering": "^1.13.0",
+    "@leosac/cardrendering": "^1.15.1",
     "@pixi/node": "8.0.0",
-    "body-parser": "^1.20.6",
-    "canvas": "^3.2.3",
+    "body-parser": "^2.4.0",
+    "canvas": "^3.2.5",
     "cors": "^2.8.6",
     "cross-fetch": "^4.1.0",
-    "dotenv": "^17.4.2",
-    "express": "^4.22.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "generic-pool": "^3.9.0",
     "gl": "^8.1.6",
     "jsonwebtoken": "^9.0.3",
-    "morgan": "^1.11.0",
-    "pdfkit": "^0.19.1",
-    "pixi.js": "^8.19.0",
-    "sanitize-filename": "^1.6.4",
+    "morgan": "^1.12.1",
+    "pdfkit": "^0.21.0",
+    "pixi.js": "^8.23.0",
+    "sanitize-filename": "^1.6.5",
     "swagger-jsdoc": "^6.3.0",
-    "swagger-ui-express": "^4.6.3",
+    "swagger-ui-express": "^5.0.1",
     "typedi": "^0.10.0",
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "jest": "^30.4.2",
+    "jest": "^30.5.2",
     "nodemon": "^3.1.14",
-    "supertest": "^7.2.2"
+    "supertest": "^7.3.2"
   },
-  "resolutions": {
-    "node-gyp": "13.0.1"
+  "overrides": {
+    "node-gyp": "^13.2.0",
+    "swagger-jsdoc": {
+      "glob": "^15.0.5"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.13"
+    },
+    "test-exclude": {
+      "glob": "^15.0.5",
+      "minimatch": "^11.0.13"
+    },
+    "@jest/reporters": {
+      "glob": "^15.0.5"
+    },
+    "jest-config": {
+      "glob": "^15.0.5"
+    },
+    "jest-runtime": {
+      "glob": "^15.0.5"
+    }
   },
   "bundleDependencies": true,
   "files": [
     "/src"
   ],
-  "packageManager": "yarn@4.19.0"
+  "allowScripts": {
+    "canvas": true,
+    "gl": true,
+    "@parcel/watcher": false,
+    "@scarf/scarf": false
+  }
 }

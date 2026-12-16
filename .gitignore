@@ -1,6 +1,5 @@
 /node_modules
 /dist
-/.yarn
 /.env
 /repository
 /installer/output

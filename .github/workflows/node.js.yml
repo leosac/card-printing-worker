@@ -20,12 +20,11 @@ jobs:
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-    - uses: actions/checkout@v4
-    - run: corepack enable
+    - uses: actions/checkout@v7
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    - run: yarn install # --frozen-lockfile, when issue with package manager will be resolved
-    - run: xvfb-run --auto-servernum yarn test
+    - run: npm ci
+    - run: xvfb-run --auto-servernum npm test

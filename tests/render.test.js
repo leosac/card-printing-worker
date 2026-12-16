@@ -1,9 +1,17 @@
 const supertest = require('supertest');
 const app = require('../src/app');
+const { Container } = require('typedi');
 const path = require('path');
 const RepositoryService = require('../src/services/RepositoryService');
 
 describe('Render Endpoint', () => {
+    afterAll(async () => {
+        // Stop the PIXI applications, otherwise their tickers keep the process alive.
+        const pool = Container.get('render').pixiPool;
+        await pool.drain();
+        await pool.clear();
+    });
+
     if (!process.env.TEMPLATE_REPOSITORY) {
         process.env.TEMPLATE_REPOSITORY = path.join(__dirname, '../repository');
     }

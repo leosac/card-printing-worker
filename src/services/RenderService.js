@@ -15,7 +15,7 @@ class RenderService {
             create: async function() {
                 const app = new PIXI.Application();
                 await app.init({
-                    antialias: true,
+                    antialias: false, // Not supported for WebGL1 render textures: no effect on the output, only triggers warnings
                     autoDensity: true,
                     resolution: 1,
                     autoStart: false

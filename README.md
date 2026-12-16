@@ -6,11 +6,11 @@ It can be used as a standalone microservice and is maintained/distributed as a c
 # Run
 
 ## From source
- * Install [Node.js](https://nodejs.org/en/download) >= 16.10 and [Yarn](https://yarnpkg.com/getting-started/install).
+ * Install [Node.js](https://nodejs.org/en/download) 24 LTS (>= 24.15).
  * `git clone https://github.com/leosac/card-printing-worker.git`
  * `cd card-printing-worker`
- * `yarn install`
- * `yarn run dev`
+ * `npm install`
+ * `npm run dev`
 
 ## With Docker
  * Install [Docker](https://docs.docker.com/engine/install/)

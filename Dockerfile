@@ -5,9 +5,7 @@ ENV NODE_ENV=production
 ENV TEMPLATE_REPOSITORY=/data/repository
 ENV HOSTNAME=0.0.0.0
 ENV PORT=4000
-ENV API_KEY=
 ENV API_KEY_FILE=
-ENV SECRET_KEY=
 ENV SECRET_KEY_FILE=
 ENV LOGGING_TYPE=console
 ENV LOGGING_LEVEL=http
@@ -22,18 +20,17 @@ VOLUME $TEMPLATE_REPOSITORY
 VOLUME $LOGGING_DIRECTORY
 
 WORKDIR /app
-COPY ["package.json", "yarn.lock*", "./"]
-RUN apt update && apt install -y \
+COPY ["package.json", "package-lock.json", "./"]
+RUN apt-get update && apt-get install -y \
     libpango1.0-0 libjpeg62-turbo libgif7 librsvg2-2 \
     xvfb \
     libgl1-mesa-dri libglapi-mesa libosmesa6 mesa-utils
 
 FROM base AS dev
-RUN apt install -y build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev \
+RUN apt-get install -y build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev \
     libxi-dev libglu1-mesa-dev libglew-dev pkg-config python3 python-is-python3
-RUN corepack enable yarn
 COPY . .
-RUN yarn install
+RUN npm ci
 
 FROM base AS release
 COPY --from=dev /app/node_modules ./node_modules

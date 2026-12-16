@@ -47,6 +47,11 @@ const logHttp = {
 app.use(morgan('tiny', { stream: logHttp }));
 app.use(cors({ origin: true }));
 app.use(bodyParser.json({ limit: '5mb' }));
+// Since Express 5 / body-parser 2, req.body is left undefined when the request has no (JSON) body.
+app.use((req, res, next) => {
+    req.body ??= {};
+    next();
+});
 
 global.ImageData = canvas.ImageData; // Required since PIXI 7.2.x and Canvas update, temporary workaround (?). Not required if PIXI peer dependency <= 7.1.
 
