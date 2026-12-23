@@ -22,7 +22,7 @@ VOLUME $LOGGING_DIRECTORY
 WORKDIR /app
 COPY ["package.json", "package-lock.json", "./"]
 RUN apt-get update && apt-get install -y \
-    libpango1.0-0 libjpeg62-turbo libgif7 librsvg2-2 \
+    tini libpango1.0-0 libjpeg62-turbo libgif7 librsvg2-2 \
     xvfb \
     libgl1-mesa-dri libglapi-mesa libosmesa6 mesa-utils
 
@@ -38,4 +38,5 @@ COPY --from=dev /app/src ./src
 COPY --from=dev /app/fonts ./fonts
 COPY --from=dev /app/package.json ./
 EXPOSE $PORT
-ENTRYPOINT [ "xvfb-run", "--auto-servernum", "-s", "-noreset", "node", "src/run.js" ]
+# tini as PID 1: xvfb-run waits for a signal from Xvfb that never reaches it when it is PID 1 (the worker would never start), e.g. on Kubernetes; -s also keeps it quiet under `docker run --init` / Compose `init: true`
+ENTRYPOINT [ "tini", "-s", "--", "xvfb-run", "--auto-servernum", "-s", "-noreset", "node", "src/run.js" ]
