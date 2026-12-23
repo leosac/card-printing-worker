@@ -4,6 +4,7 @@ module.exports = function(logger) {
     const RepositoryService = require('./services/RepositoryService');
     const QueueService = require('./services/QueueService');
     const RenderService = require('./services/RenderService');
+    const ProvisioningService = require('./services/ProvisioningService');
 
     const Container = require('typedi').Container;
 
@@ -13,6 +14,7 @@ module.exports = function(logger) {
     Container.set('repository', new RepositoryService(Container));
     Container.set('queue', new QueueService(Container));
     Container.set('render', new RenderService(Container));
+    Container.set('provisioning', new ProvisioningService(Container));
 
     return Container;
 }

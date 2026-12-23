@@ -19,4 +19,5 @@ module.exports = function(app, logger) {
     require('./auth')(app, Container);
     require('./render')(app, Container);
     require('./templates')(app, Container);
+    require('./provisioning')(app, Container);
 }

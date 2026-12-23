@@ -1,5 +1,8 @@
 require('dotenv').config();
 const app = require('./app.js');
+
+// Templates from the team's provisioning bundle, when PROVISIONING_SERVER or PROVISIONING_BUNDLE is set
+require('typedi').Container.get('provisioning').start();
 const https = require('https');
 const http = require('http');
 const fs = require('fs');

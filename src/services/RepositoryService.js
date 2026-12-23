@@ -117,6 +117,22 @@ class RepositoryService {
         return type;
     }
 
+    /**
+     * Templates of a provisioning bundle: loaded in memory only (never written to the repository folder), and the former bundle's
+     * templates it no longer holds removed, in one step.
+     */
+    applyBundle(templates, removeIds) {
+        if (!this.templates) {
+            this.templates = new Map();
+        }
+        for (const id of removeIds) {
+            this.templates.delete(id.toLowerCase());
+        }
+        for (const tpl of templates) {
+            this.templates.set(tpl.id.toLowerCase(), { revision: tpl.revision, content: tpl.content });
+        }
+    }
+
     getAllIds() {
         return Array.from(this.templates.keys());
     }

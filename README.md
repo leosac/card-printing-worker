@@ -31,6 +31,7 @@ If using docker, define variables when creating the container with `-e VARIABLE=
 
  * **SECRET**: secret key for JWT token generation. If defined, API_KEY is also required and authentication mandatory for API calls.
  * **API_KEY**: API key used for authentication to get a valid JWT token for further API calls.
+ * **PROVISIONING_SERVER**, **PROVISIONING_TOKEN** / **PROVISIONING_TOKEN_FILE**, **PROVISIONING_BUNDLE**, **PROVISIONING_PUBLIC_KEYS**, **PROVISIONING_INTERVAL**: templates from the team's bundle of Leosac Credential Provisioning Server (team page, Workers tab, *Provisioned by its bundle*), pulled with the worker's provisioning token (an unchanged bundle answers 304) or read from a downloaded file, signature checked against the pinned public keys of the server's `GET api/WorkerProvisioning/SigningKeys`. `POST /provisioning/sync` reads it again, `GET /provisioning` gives the revision applied and the last error. Bundle templates stay in memory and replace only those of the former bundle. See `.env.example`.
 
 # Use
 By default, the server can be reached on http://localhost:4000/.
