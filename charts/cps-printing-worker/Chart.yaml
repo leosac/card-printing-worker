@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cps-printing-worker
+description: Leosac Credential Provisioning card printing worker, provisioned by its team's bundle
+type: application
+version: 0.1.0
+appVersion: "latest"

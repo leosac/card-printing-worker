@@ -24,6 +24,13 @@ It can be used as a standalone microservice and is maintained/distributed as a c
  * Install latest MSI package
  * Start Leosac.PrintingWorker service (Leosac Credential Provisioning Printing Worker Service)
 
+## On Kubernetes (Helm)
+The chart `charts/cps-printing-worker` runs a worker provisioned by its team's bundle (`PROVISIONING_*` below). The server's team page (Workers tab, *Run it yourself*, Kubernetes) gives the values to use:
+ * `helm install cps-worker-print ./charts/cps-printing-worker -f values.yaml`
+ * `provisioning.server`, `provisioning.token`, `apiKey` (the one saved on the team page) and `secretKey` (at least 32 characters) are required, or `existingSecret` naming a secret with the keys `provisioning-token`, `api-key`, `jwt-key` (and `signing-key.pem` with `provisioning.signingKeyInExistingSecret`).
+ * `provisioning.publicKey`: the server's bundle signing key (PEM), to check the bundles.
+ * The server must reach the worker over HTTPS: enable `ingress` (with `ingress.host` and a TLS secret) or put it behind your own proxy, then save that address on the team page.
+
 # Configuration
 Configuration is done through environment variables. You can use dotenv to create such variables by creating *.env* file at the root folder. See [.env.example](https://github.com/leosac/card-printing-worker/blob/master/.env.example).
 

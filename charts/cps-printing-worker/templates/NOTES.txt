@@ -1,0 +1,8 @@
+The printing worker pulls its bundle from {{ .Values.provisioning.server }}.
+In the server (team page, Workers tab), set the worker address to the address this server reaches it at, over HTTPS:
+{{- if .Values.ingress.enabled }}
+  https://{{ .Values.ingress.host }}
+{{- else }}
+  http://{{ include "cps-printing-worker.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }} (same cluster only; enable the ingress otherwise)
+{{- end }}
+Check the bundle applied: GET /provisioning on the worker (with its API key).

@@ -1,0 +1,97 @@
+{{- if not .Values.provisioning.server }}{{ fail "provisioning.server is required" }}{{ end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "cps-printing-worker.fullname" . }}
+  labels:
+    {{- include "cps-printing-worker.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "cps-printing-worker.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "cps-printing-worker.selector" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        checksum/values: {{ toJson .Values | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: worker
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: 4000
+          env:
+            - name: HOME
+              value: /tmp
+            - name: PROVISIONING_SERVER
+              value: {{ .Values.provisioning.server | quote }}
+            - name: PROVISIONING_TOKEN_FILE
+              value: /run/secrets/cps/provisioning-token
+            - name: PROVISIONING_INTERVAL
+              value: {{ .Values.provisioning.intervalSeconds | quote }}
+            {{- if or .Values.provisioning.publicKey .Values.provisioning.signingKeyInExistingSecret }}
+            - name: PROVISIONING_PUBLIC_KEYS
+              value: /run/secrets/cps/signing-key.pem
+            {{- end }}
+            - name: API_KEY_FILE
+              value: /run/secrets/cps/api-key
+            - name: SECRET_KEY_FILE
+              value: /run/secrets/cps/jwt-key
+            {{- with .Values.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          volumeMounts:
+            - name: cps
+              mountPath: /run/secrets/cps
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: cps
+          secret:
+            secretName: {{ include "cps-printing-worker.secretName" . }}
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

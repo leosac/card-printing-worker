@@ -1,0 +1,64 @@
+# Values given by the server: team page, Workers tab, "Run it yourself" (Kubernetes (Helm)).
+image:
+  repository: leosac/leosac-card-printing-worker
+  tag: ""            # empty: the chart's appVersion
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+provisioning:
+  # Server address (https); the worker pulls its bundle at start, every intervalSeconds and on POST /provisioning/sync
+  server: ""
+  # The worker's provisioning token, shown once on the team page. Or name a secret with existingSecret.
+  token: ""
+  intervalSeconds: 300
+  # PEM public key of the server's GET api/WorkerProvisioning/SigningKeys: bundles must then be signed by it
+  publicKey: ""
+  # true when existingSecret holds signing-key.pem
+  signingKeyInExistingSecret: false
+
+# API key the server authenticates with (the one saved on the team page) and the worker's own JWT secret
+apiKey: ""
+secretKey: ""
+# Secret with the keys provisioning-token, api-key, jwt-key (and optionally signing-key.pem) instead of the values above
+existingSecret: ""
+
+# Extra environment variables (LOGGING_LEVEL, DATA_INTEGRITY_KEY...)
+env: []
+
+replicaCount: 1
+service:
+  type: ClusterIP
+  port: 4000
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: ""
+  tlsSecretName: ""
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  # true is possible when every path the worker writes to is a volume
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop: ["ALL"]
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+podLabels: {}
